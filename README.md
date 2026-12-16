@@ -21,9 +21,9 @@
 > * **正規表現による判定（`isValidId`）**：
 >   文字列が特定のパターンに一致するか調べるには `String` クラスの `matches(正規表現)` メソッドを使います。
 >   「半角英大文字2文字＋半角英数字8文字」を表す正規表現は `"[A-Z]{2}[A-Z0-9]{8}"` です。
-> * **`StringBuilder` による反転と連結（`getInviteCode`）**：
->   `StringBuilder sb = new StringBuilder(getFormattedId());` のように生成すると、`sb.reverse()` で文字列を逆順に並べ替えることができます。先頭に `"INV-"` を付けるには `"INV-" + sb.toString()`（または `sb.insert(0, "INV-")`）を使用します。
-
+> * **文字列の反転と連結（`getInviteCode`）**：
+>   `getFormattedId()` で取得した文字列 `id` を後ろのインデックス（`id.length() - 1`）から `0` まで `for` 文で1文字ずつ取り出し、文字列変数に連結していくことで逆順の文字列を作れます。
+>   最後に先頭へ `"INV-"` を連結（`"INV-" + rev`）して返しましょう（教科書にある `StringBuilder` を使って反転させても構いません）。
 ---
 
 ### 提出・編集対象ファイル
